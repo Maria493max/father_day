@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>روز پدر مبارک | قهرمان زندگی من</title>
+  <!-- فونت فارسی وزیرمتن -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <!-- آیکون‌ها -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==================== RESET & VARIABLES ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #070a12;
+      color: #f1f5f9;
+      line-height: 1.8;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button, input { font-family: inherit; }
+
+    :root {
+      --bg-deep: #070a12;
+      --bg-card: rgba(17, 24, 42, 0.72);
+      --bg-card-solid: #111a2e;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-pale: #fde68a;
+      --gold-glow: rgba(245, 158, 11, 0.35);
+      --text-main: #f8fafc;
+      --text-soft: #94a3b8;
+      --border-soft: rgba(251, 191, 36, 0.22);
+      --radius: 24px;
+    }
+
+    /* ==================== SCROLL PROGRESS ==================== */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #fbbf24, #f59e0b, #fde68a);
+      z-index: 10000;
+      box-shadow: 0 0 12px #fbbf24;
+      transition: width 0.1s linear;
+    }
+
+    /* ==================== CANVAS PARTICLES ==================== */
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 78%, rgba(217, 119, 6, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.4), transparent 70%),
+        linear-gradient(180deg, #060911 0%, #0c1322 50%, #070b14 100%);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==================== LOCK SCREEN ==================== */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.2), transparent 48%),
+        linear-gradient(180deg, #05080f 0%, #0b1220 100%);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    .lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(17, 24, 42, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 32px;
+      padding: 42px 30px;
+      text-align: center;
+      box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.95), 0 0 50px rgba(245, 158, 11, 0.18);
+      backdrop-filter: blur(16px);
+      animation: popUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.88) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .lock-icon {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fde68a, #f59e0b, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      color: #070a12;
+      box-shadow: 0 0 40px rgba(245, 158, 11, 0.65);
+      border: 3px solid #070a12;
+    }
+
+    .lock-card h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .lock-card p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .lock-input-wrap {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lock-card input {
+      flex: 1;
+      padding: 13px 18px;
+      border-radius: 50px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(7, 10, 18, 0.9);
+      color: #fff;
+      font-size: 1.05rem;
+      outline: none;
+      text-align: center;
+      letter-spacing: 3px;
+      transition: 0.25s;
+    }
+
+    .lock-card input:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.3);
+    }
+
+    .lock-btn {
+      padding: 13px 24px;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #070a12;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .lock-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.75);
+    }
+
+    .lock-error {
+      color: #f87171;
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 24px;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .lock-error.show { opacity: 1; }
+
+    .lock-hint {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: rgba(148, 163, 184, 0.75);
+    }
+
+    /* ==================== HEADER / NAV ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 10, 18, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.16);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .logo i {
+      filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.7));
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .nav-links a {
+      color: var(--text-soft);
+      transition: 0.25s;
+      position: relative;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-light);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.25s;
+    }
+
+    .icon-btn:hover {
+      background: var(--gold);
+      color: #070a12;
+      transform: scale(1.08);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      padding: 70px 0 90px;
+      position: relative;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--gold-light);
+      padding: 7px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.16);
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(120deg, #fde68a, #fbbf24, #d97706);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.35));
+    }
+
+    .hero-text p {
+      font-size: 1.12rem;
+      color: var(--text-soft);
+      margin-bottom: 30px;
+      max-width: 520px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 30px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fde68a, #fbbf24, #d97706);
+      color: #070a12;
+      box-shadow: 0 10px 30px -6px rgba(245, 158, 11, 0.6);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px -6px rgba(245, 158, 11, 0.8);
+    }
+
+    .btn-outline {
+      background: rgba(245, 158, 11, 0.08);
+      border: 2px solid var(--gold);
+      color: var(--gold-light);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: #070a12;
+      transform: translateY(-4px);
+    }
+
+    /* قاب سه‌بعدی عکس پدر */
+    .hero-image-wrap {
+      display: flex;
+      justify-content: center;
+      perspective: 1000px;
+    }
+
+    .hero-image-frame {
+      width: 100%;
+      max-width: 410px;
+      height: 450px;
+      border-radius: 36px;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(253, 230, 138, 0.85), rgba(245, 158, 11, 0.08));
+      box-shadow: 0 30px 70px -12px rgba(0, 0, 0, 0.85), 0 0 45px rgba(245, 158, 11, 0.22);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 28px;
+      display: block;
+    }
+
+    .hero-crown {
+      position: absolute;
+      top: -28px;
+      right: 50%;
+      transform: translateX(50%) translateZ(40px);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fde68a, #f59e0b, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #070a12;
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.85);
+      border: 3px solid #070a12;
+      z-index: 5;
+    }
+
+    /* ==================== SECTION TITLE ==================== */
+    .section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.35rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--text-soft);
+      font-size: 1.02rem;
+    }
+
+    .section-title .line {
+      width: 85px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      margin: 14px auto 0;
+      border-radius: 4px;
+    }
+
+    /* ==================== BENTO STATS / QUALITIES ==================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      transition: 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-soft);
+      box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.8), 0 0 28px rgba(245, 158, 11, 0.14);
+    }
+
+    .bento-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      transition: 0.3s;
+    }
+
+    .bento-card:hover .bento-icon {
+      background: var(--gold);
+      color: #070a12;
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .bento-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .bento-card p {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    /* ==================== 5 ENVELOPES SECTION ==================== */
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+
+    .envelope-card {
+      background: linear-gradient(145deg, rgba(24, 34, 58, 0.92), rgba(13, 19, 34, 0.96));
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 22px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--gold-light);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 30px rgba(245, 158, 11, 0.25);
+    }
+
+    .envelope-card.opened {
+      border-color: #10b981;
+      background: linear-gradient(145deg, rgba(16, 40, 38, 0.85), rgba(10, 22, 24, 0.95));
+    }
+
+    .envelope-seal {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24, #b45309);
+      color: #070a12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
+      transition: 0.3s;
+    }
+
+    .envelope-card.opened .envelope-seal {
+      background: linear-gradient(135deg, #34d399, #059669);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
+    }
+
+    .envelope-card h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .envelope-card.opened h4 {
+      color: #6ee7b7;
+    }
+
+    .envelope-card span {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .envelope-progress-bar {
+      max-width: 360px;
+      margin: 0 auto 20px;
+      background: rgba(255, 255, 255, 0.08);
+      height: 8px;
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .envelope-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fbbf24, #10b981);
+      transition: width 0.4s ease;
+    }
+
+    /* ==================== MEMORIES GALLERY ==================== */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 26px;
+    }
+
+    .memory-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: 0.35s;
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .memory-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-soft);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 25px rgba(245, 158, 11, 0.18);
+    }
+
+    .memory-img-wrap {
+      height: 240px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .memory-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .memory-card:hover .memory-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .memory-caption {
+      padding: 18px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ==================== HEARTFELT LETTER ==================== */
+    .letter-box {
+      background: linear-gradient(145deg, rgba(20, 28, 48, 0.92), rgba(12, 18, 32, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: 32px;
+      padding: 48px 42px;
+      max-width: 920px;
+      margin: 0 auto;
+      box-shadow: 0 25px 65px -15px rgba(0, 0, 0, 0.85), inset 0 0 40px rgba(245, 158, 11, 0.04);
+      text-align: center;
+    }
+
+    .letter-box .quote-icon {
+      font-size: 2.6rem;
+      color: var(--gold);
+      opacity: 0.55;
+      margin-bottom: 14px;
+    }
+
+    .letter-box h3 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+    }
+
+    .letter-box p {
+      font-size: 1.1rem;
+      color: #d1d5db;
+      line-height: 2.1;
+      margin-bottom: 16px;
+    }
+
+    .letter-sign {
+      margin-top: 24px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    /* ==================== MODAL (ENVELOPE & LIGHTBOX & CERTIFICATE) ==================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      background: rgba(4, 7, 14, 0.88);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 650px;
+      background: linear-gradient(145deg, #17223b, #0d1424);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      border-radius: 28px;
+      padding: 36px 30px;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 40px rgba(245, 158, 11, 0.2);
+      transform: scale(0.9);
+      transition: 0.3s;
+      text-align: right;
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--gold-light);
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.25s;
+    }
+
+    .modal-close:hover {
+      background: var(--gold);
+      color: #070a12;
+    }
+
+    .modal-box h3 {
+      color: var(--gold-light);
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 16px;
+      padding-left: 40px;
+    }
+
+    .modal-box p {
+      color: #e2e8f0;
+      font-size: 1.06rem;
+      line-height: 2.05;
+      margin-bottom: 14px;
+    }
+
+    .modal-sign {
+      margin-top: 20px;
+      font-weight: 800;
+      color: var(--gold-light);
+      text-align: left;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    /* مدرک افتخار */
+    .certificate-box {
+      text-align: center;
+      border: 2px dashed var(--gold-light);
+      padding: 35px 25px;
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .certificate-box .cert-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .certificate-box .cert-name {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 14px 0;
+      text-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: rgba(4, 7, 14, 0.96);
+      border-top: 1px solid rgba(245, 158, 11, 0.16);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    footer strong { color: var(--gold-light); }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 950px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-text p { margin: 0 auto 28px; }
+      .btn-group { justify-content: center; }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links {
+        position: fixed;
+        top: 68px;
+        right: 0;
+        left: 0;
+        background: rgba(10, 15, 27, 0.98);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 18px;
+        border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+        transform: translateY(-150%);
+        transition: transform 0.35s ease;
+        z-index: 999;
+      }
+      .nav-links.open {
+        transform: translateY(0);
+      }
+      .mobile-menu-btn {
+        display: flex;
+      }
+      .hero-text h1 { font-size: 2.7rem; }
+      .letter-box { padding: 32px 20px; }
+    }
+
+    @media (max-width: 560px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .hero-text h1 { font-size: 2.25rem; }
+      .lock-input-wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- نوار پیشرفت اسکرول -->
+  <div id="scrollProgress"></div>
+
+  <!-- پس‌زمینه‌ها -->
+  <div class="bg-aurora"></div>
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ==================== LOCK SCREEN ==================== -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-icon"><i class="fas fa-lock"></i></div>
+      <h2>سایت خصوصی روز پدر 🔐</h2>
+      <p>برای ورود به دنیای قهرمان زندگی، رمز را وارد کن</p>
+      <div class="lock-input-wrap">
+        <input type="password" id="passwordInput" placeholder="رمز ورود..." onkeydown="if(event.key==='Enter') checkPassword()">
+        <button class="lock-btn" onclick="checkPassword()">باز کردن</button>
+      </div>
+      <div class="lock-error" id="lockError">رمز اشتباه است! دوباره تلاش کن.</div>
+      <div class="lock-hint">🔑 رمز پیش‌فرض: 1403</div>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="container navbar">
+      <div class="logo">
+        <i class="fas fa-crown"></i>
+        <span>قهرمان من</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="active">خانه</a></li>
+        <li><a href="#qualities">ویژگی‌ها</a></li>
+        <li><a href="#envelopes">۵ نامه مهروموم</a></li>
+        <li><a href="#memories">خاطرات</a></li>
+        <li><a href="#letter">نامه اصلی</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="soundBtn" title="پخش/قطع موسیقی ملایم" onclick="toggleAmbientSound()">
+          <i class="fas fa-volume-high" id="soundIcon"></i>
+        </button>
+        <button class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <i class="fas fa-star"></i>
+          <span>بهترین پدر دنیا | روزت مبارک</span>
+        </div>
+        <h1>روز <span>پدر</span> مبارک،<br>ای تکیه‌گاه همیشگی من</h1>
+        <p>پدر عزیزم؛ تو ستون محکم زندگی‌ام هستی. این سایت اختصاصی را ساختم تا همیشه یادت باشد چقدر دوستت دارم و قدر تمام زحماتت را می‌دانم.</p>
+        <div class="btn-group">
+          <a href="#envelopes" class="btn btn-gold">
+            <i class="fas fa-envelope-open-text"></i>
+            باز کردن ۵ نامه ویژه
+          </a>
+          <button class="btn btn-outline" onclick="openCertificate()">
+            <i class="fas fa-award"></i>
+            دریافت مدرک بهترین پدر
+          </button>
+        </div>
+      </div>
+
+      <!-- ==========================================================
+           ⬇️ محل عوض کردن عکس اصلی پدر (dad.jpg)
+      =========================================================== -->
+      <div class="hero-image-wrap">
+        <div class="hero-image-frame" id="tiltFrame">
+          <div class="hero-crown"><i class="fas fa-crown"></i></div>
+          <img src="img/dad img.jpg" alt="عکس پدر عزیزم"
+               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== QUALITIES ==================== -->
+  <section class="section" id="qualities">
+    <div class="container">
+      <div class="section-title">
+        <h2>چرا تو یک قهرمان واقعی هستی؟</h2>
+        <p>چند ویژگی از بی‌شمار خوبی‌هایت</p>
+        <div class="line"></div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-icon"><i class="fas fa-shield-halved"></i></div>
+          <h3>تکیه‌گاه امن</h3>
+          <p>هر وقت دنیا سخت می‌شود، پشتم به وجود گرم و محکم تو گرم است.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon"><i class="fas fa-heart"></i></div>
+          <h3>قلب مهربان</h3>
+          <p>محبت‌هایت بی‌ادعاست؛ همیشه بی‌منت و با عشق کنارم مانده‌ای.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon"><i class="fas fa-medal"></i></div>
+          <h3>قهرمان بی‌ادعا</h3>
+          <p>در سکوت تلاش کردی تا لبخند روی صورت خانواده بنشیند.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon"><i class="fas fa-compass"></i></div>
+          <h3>بهترین الگوی من</h3>
+          <p>مردانگی، صداقت و مهربانی را از تو یاد گرفتم. افتخار می‌کنم فرزند توام.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5 ENVELOPES ==================== -->
+  <section class="section" id="envelopes">
+    <div class="container">
+      <div class="section-title">
+        <h2>۵ نامه مهروموم‌شده برای تو</h2>
+        <p>روی هر پاکت کلیک کن تا باز شود و نامه‌اش را بخوانی</p>
+        <div class="line"></div>
+      </div>
+
+      <div class="envelope-progress-bar">
+        <div class="envelope-progress-fill" id="envelopeProgress"></div>
+      </div>
+
+      <div class="envelopes-grid" id="envelopesGrid">
+        <!-- با جاوااسکریپت ساخته می‌شوند -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MEMORIES ==================== -->
+  <section class="section" id="memories">
+    <div class="container">
+      <div class="section-title">
+        <h2>قاب‌های ماندگار</h2>
+        <p>روی هر عکس کلیک کن تا بزرگ‌تر ببینی</p>
+        <div class="line"></div>
+      </div>
+
+      <div class="memory-grid">
+        <!-- ⬇️ عکس خاطره ۱ (memory1.jpg) -->
+        <div class="memory-card" onclick="openLightbox(this.querySelector('img').src, 'لبخندهای بی‌تکرار تو')">
+          <div class="memory-img-wrap">
+            <img src="img/img2.jpg" alt="خاطره ۱"
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'">
+          </div>
+          <div class="memory-caption">لبخندهای بی‌تکرار تو</div>
+        </div>
+
+        <!-- ⬇️ عکس خاطره ۲ (memory2.jpg) -->
+        <div class="memory-card" onclick="openLightbox(this.querySelector('img').src, 'دست‌های مهربان و امن تو')">
+          <div class="memory-img-wrap">
+            <img src="img/img1.jpg" alt="خاطره ۲"
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'">
+          </div>
+          <div class="memory-caption">دست‌های مهربان و امن تو</div>
+        </div>
+
+        <!-- ⬇️ عکس خاطره ۳ (memory3.jpg) -->
+        <div class="memory-card" onclick="openLightbox(this.querySelector('img').src, 'همیشه قهرمان من')">
+          <div class="memory-img-wrap">
+            <img src="img/img.jpg" alt="خاطره ۳"
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80'">
+          </div>
+          <div class="memory-caption">همیشه قهرمان من</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN LETTER ==================== -->
+  <section class="section" id="letter">
+    <div class="container">
+      <div class="section-title">
+        <h2>نامه‌ای از ته دل</h2>
+        <p>کلماتی که شاید کمتر به زبان آوردم</p>
+        <div class="line"></div>
+      </div>
+
+      <div class="letter-box">
+        <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+        <h3>پدر عزیزم، سلام</h3>
+        <p>
+          می‌دانم خیلی وقت‌ها نگفتم، اما هر روز که از خواب بیدار می‌شوم، بابت داشتن تو خدا را شکر می‌کنم. دست‌های پینه‌بسته‌ات، نگاه پر از مهربانی‌ات و لبخند آرامت، امن‌ترین جای دنیا برای من است.
+        </p>
+        <p>
+          از تو ممنونم برای تمام شب‌هایی که به خاطر راحتی من بیدار ماندی، برای تمام نصیحت‌های دلسوزانه‌ات و برای اینکه هیچ‌وقت نگذاشتی حس کنم تنها هستم.
+        </p>
+        <p>
+          روزت مبارک؛ همیشه سالم، شاد و سربلند باشی قهرمان زندگی‌ام. ❤️
+        </p>
+        <div class="letter-sign">— با عشق بی‌نهایت، فرزندت</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      ساخته شده با <strong>عشق ❤️</strong> برای بهترین پدر دنیا | روز پدر مبارک
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL ==================== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modalContent">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 🔑 رمز ورود سایت را اینجا می‌توانی عوض کنی:
+    const SECRET_PASSWORD = "1403";
+
+    // ====== ۵ نامه مهروموم‌شده ======
+    const fiveLetters = [
+      {
+        title: "نامه اول: تو قهرمان منی",
+        subtitle: "پاکت شماره ۱",
+        text: "پدر عزیزم، از روزی که چشم به دنیا باز کردم تو را قهرمان خودم دیدم. هر بار که دستم را گرفتی حس کردم دنیا جای امنی است. ممنونم که همیشه پشتم هستی.",
+        sign: "با عشق — ماربا ❤️"
+      },
+      {
+        title: "نامه دوم: دست‌های مهربانت",
+        subtitle: "پاکت شماره ۲",
+        text: "دست‌هایت را هیچ‌وقت فراموش نمی‌کنم؛ دست‌هایی که برای راحتی من کار کردند و هیچ‌وقت خسته نشدند. هر خط و خش روی دستانت نشانه عشق و فداکاری توست.",
+        sign: "همیشه مدیون مهربانی‌ات هستم 🌿"
+      },
+      {
+        title: "نامه سوم: آرامش در سکوت",
+        subtitle: "پاکت شماره ۳",
+        text: "خیلی وقت‌ها حرفی نمی‌زنی، اما همین که کنارم هستی کافی است تا تمام ترس‌هایم بریزد. وجود آرام تو بهترین پناهگاه دنیاست.",
+        sign: "دوستت دارم پدرم 👑"
+      },
+      {
+        title: "نامه چهارم: درس‌های زندگی",
+        subtitle: "پاکت شماره ۴",
+        text: "هر چیزی که از صداقت، مردانگی، ایستادگی و مهربانی بلدم از تو یاد گرفته‌ام. تو بهترین معلم و الگوی زندگی من هستی.",
+        sign: "با افتخار، ماریا ✨"
+      },
+      {
+        title: "نامه پنجم: آرزوی قلبی من",
+        subtitle: "پاکت شماره ۵",
+        text: "آرزو می‌کنم همیشه لبخند روی لبت باشد، هیچ‌وقت غم به دلت راه پیدا نکند و سال‌های سال سالم و شاد کنار هم باشیم. روز پدر مبارک!",
+        sign: "❤️ برای همیشه، دوستدار تو"
+      }
+    ];
+
+    // ====== قفل رمز ======
+    function checkPassword() {
+      const input = document.getElementById('passwordInput').value.trim();
+      const error = document.getElementById('lockError');
+      const lockScreen = document.getElementById('lockScreen');
+
+      if (input === SECRET_PASSWORD) {
+        lockScreen.classList.add('unlocked');
+        document.body.classList.remove('locked');
+        sessionStorage.setItem('dadUnlocked', '1');
+        launchConfetti(80);
+      } else {
+        error.classList.add('show');
+        document.getElementById('passwordInput').value = '';
+        document.getElementById('passwordInput').focus();
+      }
+    }
+
+    // اگر در همین تب قبلاً رمز زده شده، قفل را باز نگه دار
+    if (sessionStorage.getItem('dadUnlocked') === '1') {
+      document.getElementById('lockScreen').classList.add('unlocked');
+      document.body.classList.remove('locked');
+    }
+
+    // ====== ساخت ۵ پاکت نامه ======
+    let openedCount = 0;
+    const openedSet = new Set();
+
+    function renderEnvelopes() {
+      const grid = document.getElementById('envelopesGrid');
+      grid.innerHTML = '';
+      fiveLetters.forEach((letter, index) => {
+        const card = document.createElement('div');
+        card.className = 'envelope-card';
+        card.id = 'envelope-' + index;
+        card.innerHTML = `
+          <div class="envelope-seal">
+            <i class="fas ${openedSet.has(index) ? 'fa-envelope-open' : 'fa-envelope'}"></i>
+          </div>
+          <h4>${letter.title}</h4>
+          <span>${openedSet.has(index) ? 'خوانده شد (برای دوباره خواندن کلیک کن)' : letter.subtitle + ' — کلیک کن تا باز شود'}</span>
+        `;
+        card.onclick = () => openEnvelopeLetter(index);
+        grid.appendChild(card);
+      });
+      updateEnvelopeProgress();
+    }
+
+    function openEnvelopeLetter(index) {
+      const letter = fiveLetters[index];
+      openModal(`
+        <h3><i class="fas fa-envelope-open-text"></i> ${letter.title}</h3>
+        <p>${letter.text}</p>
+        <div class="modal-sign">${letter.sign}</div>
+      `);
+
+      if (!openedSet.has(index)) {
+        openedSet.add(index);
+        openedCount = openedSet.size;
+        playChime(520 + index * 80);
+        document.getElementById('envelope-' + index).classList.add('opened');
+        renderEnvelopes();
+        if (openedCount === fiveLetters.length) {
+          launchConfetti(120);
+        }
+      }
+    }
+
+    function updateEnvelopeProgress() {
+      const percent = (openedSet.size / fiveLetters.length) * 100;
+      document.getElementById('envelopeProgress').style.width = percent + '%';
+    }
+
+    renderEnvelopes();
+
+    // ====== مودال ======
+    function openModal(html) {
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+
+    function openLightbox(src, caption) {
+      openModal(`
+        <img class="lightbox-img" src="${src}" alt="${caption}">
+        <h3 style="text-align:center; padding-left:0;"><i class="fas fa-camera"></i> ${caption}</h3>
+      `);
+    }
+
+    function openCertificate() {
+      launchConfetti(100);
+      playChime(660);
+      openModal(`
+        <div class="certificate-box">
+          <div><i class="fas fa-award" style="font-size:3rem; color:#fbbf24; margin-bottom:10px;"></i></div>
+          <div class="cert-title">مدرک افتخار</div>
+          <p style="color:#cbd5e1;">بدینوسیله گواهی می‌شود</p>
+          <div class="cert-name">بهترین پدر دنیا</div>
+          <p style="color:#cbd5e1;">به پاس تمام عشق، تلاش، فداکاری و حمایت‌های بی‌دریغ در طول زندگی، این نشان افتخار برای همیشه تقدیم شما می‌شود.</p>
+          <div class="modal-sign" style="text-align:center; margin-top:20px;">روز پدر مبارک ❤️</div>
+        </div>
+      `);
+    }
+
+    // ====== افکت سه‌بعدی قاب عکس پدر ======
+    const tiltFrame = document.getElementById('tiltFrame');
+    const heroWrap = tiltFrame.parentElement;
+
+    heroWrap.addEventListener('mousemove', (e) => {
+      const rect = heroWrap.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltFrame.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+    });
+
+    heroWrap.addEventListener('mouseleave', () => {
+      tiltFrame.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    // ====== منوی موبایل ======
+    function toggleMobileMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    // ====== نوار پیشرفت اسکرول ======
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const percent = (scrollTop / scrollHeight) * 100;
+      document.getElementById('scrollProgress').style.width = percent + '%';
+    });
+
+    // ====== پس‌زمینه ذرات طلایی متحرک (Canvas) ======
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(70, Math.floor(window.innerWidth / 22));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 0.6,
+          speedY: Math.random() * 0.35 + 0.1,
+          speedX: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.5 + 0.15
+        });
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(251, 191, 36, ${p.alpha})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#fbbf24';
+        ctx.fill();
+
+        p.y -= p.speedY;
+        p.x += p.speedX;
+
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    resizeCanvas();
+    initParticles();
+    animateParticles();
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    // ====== کانفتی طلایی ======
+    function launchConfetti(count = 80) {
+      const colors = ['#fbbf24', '#f59e0b', '#fde68a', '#d97706', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement('div');
+        c.style.position = 'fixed';
+        c.style.top = '-12px';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.width = '9px';
+        c.style.height = '9px';
+        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        c.style.zIndex = '99999';
+        c.style.pointerEvents = 'none';
+        c.style.transition = 'transform 3.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 3.2s';
+        document.body.appendChild(c);
+
+        requestAnimationFrame(() => {
+          c.style.transform = `translate(${(Math.random() - 0.5) * 320}px, 105vh) rotate(${Math.random() * 720}deg)`;
+          c.style.opacity = '0';
+        });
+
+        setTimeout(() => c.remove(), 3300);
+      }
+    }
+
+    // ====== صدای ملایم با Web Audio API (بدون نیاز به فایل MP3) ======
+    let audioCtx = null;
+    let ambientTimer = null;
+    let soundOn = false;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playChime(freq = 520) {
+      try {
+        const ctxA = getAudioCtx();
+        const osc = ctxA.createOscillator();
+        const gain = ctxA.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctxA.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctxA.currentTime + 0.7);
+        osc.connect(gain);
+        gain.connect(ctxA.destination);
+        osc.start();
+        osc.stop(ctxA.currentTime + 0.7);
+      } catch (e) {}
+    }
+
+    function toggleAmbientSound() {
+      soundOn = !soundOn;
+      const icon = document.getElementById('soundIcon');
+      if (soundOn) {
+        icon.className = 'fas fa-music';
+        playChime(440);
+        const notes = [261.6, 329.6, 392.0, 523.2, 440.0, 392.0];
+        let step = 0;
+        ambientTimer = setInterval(() => {
+          if (soundOn) playChime(notes[step % notes.length]);
+          step++;
+        }, 1200);
+      } else {
+        icon.className = 'fas fa-volume-high';
+        clearInterval(ambientTimer);
+      }
+    }
+  </script>
+</body>
+</html>
